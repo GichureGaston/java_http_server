@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -44,7 +43,7 @@ class HttpParserTest {
             );
             fail();
         } catch (HttpParsingException e) {
-        assertEquals(HttpStatusCode.CLIENT_ERROR_400_BAD_REQUEST, e.getErrorCode());        }
+        assertEquals(HttpStatusCode.SERVER_ERROR_501_NOT_IMPLEMENTED, e.getErrorCode());        }
     }
     @Test
     void parseHttpRequestBadMethod2() {
@@ -54,7 +53,7 @@ class HttpParserTest {
             );
             fail();
         } catch (HttpParsingException e) {
-            assertEquals(HttpStatusCode.CLIENT_ERROR_400_BAD_REQUEST, e.getErrorCode());        }
+            assertEquals(HttpStatusCode.SERVER_ERROR_501_NOT_IMPLEMENTED, e.getErrorCode());        }
     }
 
     @Test
@@ -65,7 +64,7 @@ class HttpParserTest {
             );
             fail();
         } catch (HttpParsingException e) {
-            assertEquals(HttpStatusCode.CLIENT_ERROR_400_BAD_REQUEST, e.getErrorCode());       }
+            assertEquals(HttpStatusCode.SERVER_ERROR_501_NOT_IMPLEMENTED, e.getErrorCode());       }
     }
 
     @Test

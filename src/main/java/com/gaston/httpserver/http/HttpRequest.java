@@ -1,29 +1,35 @@
 package com.gaston.httpserver.http;
 
-public class HttpRequest extends HttpMessage {
+public class HttpRequest extends HttpMessage{
 
-
-    private HttpMethod method ;
+    public HttpMethod method;
     private String requestTarget;
-
-
-
-
     private String originalHttpVersion;
-
-
-
     private HttpVersion bestCompatibleHttpVersion;
+
+    HttpRequest() {
+    }
 
     public HttpMethod getMethod() {
         return method;
     }
 
-     void setMethod(String methodName) throws HttpParsingException {
-        methodName = methodName.trim().toUpperCase();
-        for(HttpMethod method : HttpMethod.values()){
-            if(methodName.equals(method.name())){
-                this.method = HttpMethod.valueOf(methodName);
+    public String getRequestTarget() {
+        return requestTarget;
+    }
+
+    public HttpVersion getBestCompatibleHttpVersion() {
+        return bestCompatibleHttpVersion;
+    }
+
+    public String getOriginalHttpVersion() {
+        return originalHttpVersion;
+    }
+
+    void setMethod(String methodName) throws HttpParsingException {
+        for (HttpMethod method : HttpMethod.values()) {
+            if (methodName.equals(method.name())) {
+                this.method = method;
                 return;
             }
         }
@@ -32,29 +38,21 @@ public class HttpRequest extends HttpMessage {
         );
     }
 
-
-     void setRequestTarget(String requestTarget) throws HttpParsingException {
-        if(requestTarget ==null || requestTarget.isEmpty()){
+    void setRequestTarget(String requestTarget) throws HttpParsingException {
+        if (requestTarget == null || requestTarget.length() == 0) {
             throw new HttpParsingException(HttpStatusCode.SERVER_ERROR_500_INTERNAL_SERVER_ERROR);
-
         }
         this.requestTarget = requestTarget;
     }
 
-    public String getRequestTarget() {
-        return requestTarget;
-    }
-    public void setHttpVersion(String originalHttpVersion) throws BadHttpVersionException, HttpParsingException {
+    void setHttpVersion(String originalHttpVersion) throws BadHttpVersionException, HttpParsingException {
         this.originalHttpVersion = originalHttpVersion;
         this.bestCompatibleHttpVersion = HttpVersion.getBestCompatibleVersion(originalHttpVersion);
-        if (this.bestCompatibleHttpVersion== null){
-            throw  new HttpParsingException(HttpStatusCode.SERVER_ERROR_505_HTTP_VERSION_NOT_SUPPORTED);
+        if (this.bestCompatibleHttpVersion == null) {
+            throw new HttpParsingException(
+                    HttpStatusCode.SERVER_ERROR_505_HTTP_VERSION_NOT_SUPPORTED
+            );
         }
     }
-    public HttpVersion getBestCompatibleHttpVersion() {
-        return bestCompatibleHttpVersion;
-    }
-    public String getOriginalHttpVersion() {
-        return originalHttpVersion;
-    }
+
 }
