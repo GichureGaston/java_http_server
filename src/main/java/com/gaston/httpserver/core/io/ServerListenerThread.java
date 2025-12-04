@@ -1,5 +1,7 @@
-package com.gaston.httpserver.core;
+package com.gaston.httpserver.core.io;
 
+import com.gaston.httpserver.http.core.io.WebRootHandler;
+import com.gaston.httpserver.http.core.io.WebRootNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,13 +12,15 @@ import java.net.Socket;
 public class ServerListenerThread  extends Thread{
     public final static Logger LOGGER =  LoggerFactory.getLogger(ServerListenerThread.class);
 
-    private int port;
-    private String webroot;
-    private ServerSocket serverSocket;
-    public ServerListenerThread(int port , String webroot) throws IOException {
-        this.port = port;
-        this.webroot = webroot;
-        this.serverSocket = new ServerSocket(this.port);
+    private final ServerSocket serverSocket;
+    private final WebRootHandler webRootHandler;
+    public ServerListenerThread(int port , String webroot) throws IOException, WebRootNotFoundException {
+        this.serverSocket = new ServerSocket(port);
+        this.webRootHandler = new WebRootHandler(webroot);
+    }
+
+    public WebRootHandler getWebRootHandler() {
+        return webRootHandler;
     }
 
     @Override
@@ -25,7 +29,7 @@ public class ServerListenerThread  extends Thread{
             while (serverSocket.isBound() && !serverSocket.isClosed()) {
                 Socket socket = serverSocket.accept();
                 LOGGER.info("Connection Processing Finished:" + socket.getInetAddress());
-                HttpConnectionWorkerThread workerThread = new HttpConnectionWorkerThread(socket);
+                HttpConnectionWorkerThread workerThread = new HttpConnectionWorkerThread(socket, this.getWebRootHandler());
                 workerThread.start();
 
             }
